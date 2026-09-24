@@ -1,19 +1,38 @@
 # PABW — Zulfa Faiz Mahmasoni — 25523237
 
-Repo ini memuat pekerjaan mata kuliah Pengembangan Aplikasi Berbasis Web.
+Repo ini memuat pekerjaan mata kuliah Pengembangan Aplikasi Berbasis Web,
+satu folder untuk setiap pertemuan.
 
-## Pertemuan 3 — Halaman Profil Saya
+## Pertemuan 3 — Halaman profil saya
 
 Topik halaman saya: Macam-Macam Sepeda.
 
 - Judul halaman: Macam-Macam Sepeda
-- Deskripsi: Menampilkan beberapa jenis sepeda beserta foto, ciri-ciri, dan kegunaannya.
+- Deskripsi: Menampilkan beberapa jenis sepeda beserta foto, ciri-ciri, dan kegunaannya
 - Tautan navigasi: Jenis Sepeda, Form Sepeda, Tentang
 - Dua bagian utama: Jenis-Jenis Sepeda, Form Informasi Sepeda
-- Kolom tabel: Foto, Jenis Sepeda, Ciri-Ciri, Kegunaan
-- Kolom form: Nama Sepeda, Jenis Sepeda, Kegunaan
-- Gambar: MTB, Road Bike, BMX, dan Fixie
+- Kolom tabel: foto, jenis sepeda, ciri-ciri, kegunaan
+- Kolom form: nama sepeda, jenis sepeda, kegunaan
+- Gambar: mtb.png, roadbike.png, bmx.png, fixie.png
 
-## Catatan penggunaan AI
+### Catatan penggunaan AI
 
-AI digunakan sebagai alat bantu disaat ada kode HTML merah/error saja dan struktur halaman pada tugas ini.
+AI digunakan sebagai alat bantu disaat ada kode HTML merah/error saja
+dan struktur halaman pada tugas ini.
+
+## Pertemuan 4 — Styling CSS pada Halaman Profil
+
+Topik halaman saya: Macam-Macam Sepeda dengan penerapan CSS eksternal.
+
+- Judul halaman: Macam-Macam Sepeda
+- Deskripsi: Menampilkan beberapa jenis sepeda beserta foto, ciri-ciri, dan kegunaannya dengan tampilan CSS eksternal
+- Tautan navigasi: Jenis Sepeda, Form Sepeda, Tentang
+- Dua bagian utama: Jenis-Jenis Sepeda, Form Informasi Sepeda
+- Kolom tabel: foto, jenis sepeda, ciri-ciri, kegunaan
+- Kolom form: nama sepeda, jenis sepeda, kegunaan
+- Berkas pendukung: style.css, mtb.png, roadbike.png, bmx.png, fixie.png
+
+### Catatan penggunaan AI
+
+AI digunakan sebagai alat bantu dalam membuat dan memperbaiki struktur CSS
+serta ketika terdapat kode yang mengalami error.
