@@ -6,25 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Macam-Macam Sepeda</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!--halaman -->
     <header>
         <h1>Macam-Macam Sepeda</h1>
 
-        <nav>
-            <a href="#jenis-sepeda">Jenis Sepeda</a>
-            <a href="#form-sepeda">Form Sepeda</a>
-            <a href="#tentang">Tentang</a>
+        <nav aria-label="Navigasi utama">
+            <ul>
+                <li>
+                    <a href="#jenis-sepeda">Jenis Sepeda</a>
+                </li>
+
+                <li>
+                    <a href="#form-sepeda">Form Sepeda</a>
+                </li>
+
+                <li>
+                    <a href="#tentang">Tentang</a>
+                </li>
+            </ul>
         </nav>
     </header>
 
 
     <main>
 
-        <!-- Section pertama -->
         <section id="jenis-sepeda">
 
             <h2>Jenis-Jenis Sepeda</h2>
@@ -35,8 +45,7 @@
             </p>
 
 
-            <!-- tabel jenis sepeda -->
-            <table border="1">
+            <table>
 
                 <caption>
                     Macam-Macam Sepeda dan Kegunaannya
@@ -54,19 +63,26 @@
 
                 <tbody>
 
-                    <!-- mtb -->
                     <tr>
-                        <td>
-                            <img
-                                src="Foto Sepeda/mtb.png"
-                                alt="Sepeda MTB"
-                                width="120"
-                            >
-                        </td>
 
-                        <td>
-                            MTB
-                        </td>
+                        <th scope="row">
+
+                            <figure>
+
+                                <img
+                                    src="Foto Sepeda/mtb.png"
+                                    alt="Sepeda MTB dengan ban tebal"
+                                    width="120"
+                                    height="120"
+                                >
+
+                                <figcaption>MTB</figcaption>
+
+                            </figure>
+
+                        </th>
+
+                        <td>MTB</td>
 
                         <td>
                             Ban tebal dan memiliki suspensi.
@@ -75,22 +91,30 @@
                         <td>
                             Off-road dan jalan berbatu.
                         </td>
+
                     </tr>
 
 
-                    <!-- road bike -->
                     <tr>
-                        <td>
-                            <img
-                                src="Foto Sepeda/roadbike.png"
-                                alt="Sepeda Road Bike"
-                                width="120"
-                            >
-                        </td>
 
-                        <td>
-                            Road Bike
-                        </td>
+                        <th scope="row">
+
+                            <figure>
+
+                                <img
+                                    src="Foto Sepeda/roadbike.png"
+                                    alt="Sepeda Road Bike dengan ban tipis"
+                                    width="120"
+                                    height="120"
+                                >
+
+                                <figcaption>Road Bike</figcaption>
+
+                            </figure>
+
+                        </th>
+
+                        <td>Road Bike</td>
 
                         <td>
                             Ban tipis dan memiliki bobot ringan.
@@ -99,22 +123,30 @@
                         <td>
                             Digunakan untuk jalan raya.
                         </td>
+
                     </tr>
 
 
-                    <!-- bmx -->
                     <tr>
-                        <td>
-                            <img
-                                src="Foto Sepeda/bmx.png"
-                                alt="Sepeda BMX"
-                                width="120"
-                            >
-                        </td>
 
-                        <td>
-                            BMX
-                        </td>
+                        <th scope="row">
+
+                            <figure>
+
+                                <img
+                                    src="Foto Sepeda/bmx.png"
+                                    alt="Sepeda BMX dengan rangka kecil"
+                                    width="120"
+                                    height="120"
+                                >
+
+                                <figcaption>BMX</figcaption>
+
+                            </figure>
+
+                        </th>
+
+                        <td>BMX</td>
 
                         <td>
                             Rangka kecil dan kuat.
@@ -123,22 +155,30 @@
                         <td>
                             Freestyle dan melakukan berbagai trik.
                         </td>
+
                     </tr>
 
 
-                    <!-- fixie -->
                     <tr>
-                        <td>
-                            <img
-                                src="Foto Sepeda/fixie.png"
-                                alt="Sepeda Fixie"
-                                width="120"
-                            >
-                        </td>
 
-                        <td>
-                            Fixie
-                        </td>
+                        <th scope="row">
+
+                            <figure>
+
+                                <img
+                                    src="Foto Sepeda/fixie.png"
+                                    alt="Sepeda Fixie dengan desain sederhana"
+                                    width="120"
+                                    height="120"
+                                >
+
+                                <figcaption>Fixie</figcaption>
+
+                            </figure>
+
+                        </th>
+
+                        <td>Fixie</td>
 
                         <td>
                             Memiliki satu gear dan desain sederhana.
@@ -147,6 +187,7 @@
                         <td>
                             Bersepeda di daerah perkotaan.
                         </td>
+
                     </tr>
 
                 </tbody>
@@ -161,15 +202,14 @@
             <h2>Form Informasi Sepeda</h2>
 
             <p>
-                Masukkan informasi mengenai sepeda yang ingin
-                kamu tambahkan.
+                Masukkan informasi mengenai sepeda yang ingin kamu tambahkan.
             </p>
 
 
-            <!-- form informasi sepeda -->
-            <form>
+            <form action="/simpan" method="post">
 
-                <div>
+                <p>
+
                     <label for="nama">
                         Nama Sepeda
                     </label>
@@ -180,11 +220,12 @@
                         name="nama"
                         required
                     >
-                </div>
+
+                </p>
 
 
-                <!-- input jenis sepeda -->
-                <div>
+                <p>
+
                     <label for="jenis">
                         Jenis Sepeda
                     </label>
@@ -195,11 +236,12 @@
                         name="jenis"
                         required
                     >
-                </div>
+
+                </p>
 
 
-                <!-- input kegunaan sepeda -->
-                <div>
+                <p>
+
                     <label for="kegunaan">
                         Kegunaan
                     </label>
@@ -210,14 +252,13 @@
                         name="kegunaan"
                         required
                     >
-                </div>
+
+                </p>
 
 
-                <div>
-                    <button type="submit">
-                        Kirim
-                    </button>
-                </div>
+                <button type="submit">
+                    Kirim
+                </button>
 
             </form>
 
@@ -226,19 +267,10 @@
     </main>
 
 
-    <!-- nama dan nim -->
     <footer id="tentang">
 
         <p>
-            Zulfa Faiz Mahmasoni
-        </p>
-
-        <p>
-            NIM: 25523237
-        </p>
-
-        <p>
-            &copy; 2026
+            Zulfa Faiz Mahmasoni · 25523237 · 2026
         </p>
 
     </footer>
