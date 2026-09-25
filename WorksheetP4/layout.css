@@ -1,48 +1,44 @@
-/* NAVBAR */
-
-header {
+/* navbar */
+.header {
     padding-block: var(--space-4);
     border-bottom: 1px solid var(--color-border);
 }
 
-.header-baris {
+.header .container {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
     flex-wrap: wrap;
+    gap: var(--space-3);
 }
 
-nav ul {
+.header h1,
+.header p {
+    width: 100%;
+}
+
+.navigasi {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-4);
-    list-style: none;
-    padding: 0;
+    width: 100%;
 }
 
-nav a {
-    color: var(--color-primary);
+.navigasi a {
     text-decoration: none;
 }
 
-nav a:hover {
-    text-decoration: underline;
-}
 
-
-/* SUSUNAN HALAMAN */
-
+/* susunan halaman */
 main {
     display: flex;
     flex-direction: column;
-    gap: var(--section-gap);
+    gap: var(--space-6);
     padding-block: var(--space-6);
 }
 
 
-/* KATALOG */
-
-.katalog {
+/* kartu sepeda */
+.grid-kartu {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
@@ -50,20 +46,72 @@ main {
 
 .kartu {
     flex: 1 1 16rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-1);
     padding: var(--card-pad);
 }
 
 
-/* FOOTER */
+/* isi kartu */
+.kartu-content {
+    padding-top: var(--space-3);
+}
 
-footer {
+
+/* hero */
+.hero-dashboard {
+    width: 100%;
+}
+
+
+/* form */
+.form-sepeda {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+
+/* tabel */
+.tabel-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* footer */
+.footer {
     margin-top: var(--space-6);
     padding-block: var(--space-4);
     border-top: 1px solid var(--color-border);
     color: var(--color-fg);
     font-size: var(--text-sm);
+}
+
+
+/* tampilan hp */
+@media (max-width: 600px) {
+    .header .container {
+        align-items: flex-start;
+    }
+
+    .navigasi {
+        gap: var(--space-2);
+    }
+
+    .navigasi a {
+        padding: var(--space-2);
+    }
+
+    .grid-kartu {
+        flex-direction: column;
+    }
+
+    .kartu {
+        width: 100%;
+    }
 }
