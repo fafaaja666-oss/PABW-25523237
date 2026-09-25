@@ -4,173 +4,297 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Macam-Macam Sepeda</title>
-
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="base.css">
     <link rel="stylesheet" href="layout.css">
     <link rel="stylesheet" href="komponen.css">
     <link rel="stylesheet" href="tema.css">
 </head>
-
 <body>
 
-    <header>
-        <div class="header-baris">
+    <!-- header -->
+    <header class="header">
+        <div class="container">
             <h1>Macam-Macam Sepeda</h1>
+            <p>Mengenal berbagai jenis sepeda dan kegunaannya</p>
 
-            <nav aria-label="Navigasi utama">
-                <ul>
-                    <li><a href="#jenis-sepeda">Jenis Sepeda</a></li>
-                    <li><a href="#form-sepeda">Form Sepeda</a></li>
-                    <li><a href="#tentang">Tentang</a></li>
-                </ul>
+            <nav class="navigasi" aria-label="Navigasi utama">
+                <a href="#daftar-sepeda">Daftar Sepeda</a>
+                <a href="#kegunaan-sepeda">Kegunaan</a>
+                <a href="#tambah-sepeda">Tambah Sepeda</a>
             </nav>
-
-            <div>
-                <input type="checkbox" id="tema" class="pengalih-tema">
-                <label for="tema" class="tombol-tema">Tema gelap</label>
-            </div>
         </div>
     </header>
 
     <main>
 
-        <section id="jenis-sepeda">
-            <h2>Jenis-Jenis Sepeda</h2>
+        <!-- bagian hero -->
+        <section class="hero-dashboard" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <span class="hero-badge">
+                    <span class="live-dot"></span>BIKE COLLECTION
+                </span>
 
-            <p>
-                Sepeda memiliki berbagai jenis yang dapat digunakan sesuai
-                dengan kebutuhan dan kondisi jalan.
-            </p>
+                <h2 id="hero-title">
+                    Temukan Sepeda<br>yang Sesuai Gayamu
+                </h2>
 
-            <div class="katalog">
+                <p>
+                    Jelajahi berbagai jenis sepeda, mulai dari MTB,
+                    Road Bike, BMX, hingga Fixie.
+                </p>
+
+                <a href="#daftar-sepeda" class="hero-button">
+                    Lihat Koleksi
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <img src="Foto Sepeda/mtb.png"
+                     alt="Sepeda MTB"
+                     width="240"
+                     height="240"
+                     fetchpriority="high">
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat-main">
+                    <strong>04</strong>
+                    <span>JENIS SEPEDA</span>
+                </div>
+                <div>MTB</div>
+                <div>ROAD</div>
+                <div>BMX</div>
+                <div>FIXIE</div>
+            </div>
+        </section>
+
+        <!-- daftar sepeda -->
+        <section id="daftar-sepeda" class="section">
+            <div class="section-heading">
+                <span class="section-label">COLLECTION</span>
+                <h2>Daftar Sepeda</h2>
+                <p>
+                    Berikut beberapa jenis sepeda yang memiliki
+                    karakteristik dan fungsi berbeda.
+                </p>
+            </div>
+
+            <div class="grid-kartu">
 
                 <article class="kartu">
                     <figure>
-                        <img
-                            src="Foto Sepeda/mtb.png"
-                            alt="Sepeda MTB dengan ban tebal"
-                            width="120"
-                            height="120"
-                        >
-                        <figcaption>MTB</figcaption>
+                        <img src="Foto Sepeda/mtb.png"
+                             alt="Sepeda MTB atau Mountain Bike"
+                             width="120"
+                             height="120">
+                        <figcaption>Mountain Bike</figcaption>
                     </figure>
 
-                    <h3>MTB</h3>
-                    <p>Ban tebal dan memiliki suspensi.</p>
-                    <p>Off-road dan jalan berbatu.</p>
+                    <div class="kartu-content">
+                        <span class="kartu-label">MTB</span>
+                        <h3>Mountain Bike</h3>
+                        <p>
+                            Sepeda yang dirancang untuk digunakan
+                            di jalur berbatu, tanah, maupun medan
+                            yang tidak rata.
+                        </p>
+                    </div>
                 </article>
 
                 <article class="kartu">
                     <figure>
-                        <img
-                            src="Foto Sepeda/roadbike.png"
-                            alt="Sepeda Road Bike dengan ban tipis"
-                            width="120"
-                            height="120"
-                        >
+                        <img src="Foto Sepeda/roadbike.png"
+                             alt="Sepeda Road Bike"
+                             width="120"
+                             height="120"
+                             loading="lazy">
                         <figcaption>Road Bike</figcaption>
                     </figure>
 
-                    <h3>Road Bike</h3>
-                    <p>Ban tipis dan memiliki bobot ringan.</p>
-                    <p>Digunakan untuk jalan raya.</p>
+                    <div class="kartu-content">
+                        <span class="kartu-label">ROAD</span>
+                        <h3>Road Bike</h3>
+                        <p>
+                            Sepeda dengan desain ringan yang
+                            digunakan untuk jalan beraspal dan
+                            perjalanan dengan kecepatan tinggi.
+                        </p>
+                    </div>
                 </article>
 
                 <article class="kartu">
                     <figure>
-                        <img
-                            src="Foto Sepeda/bmx.png"
-                            alt="Sepeda BMX dengan rangka kecil"
-                            width="120"
-                            height="120"
-                        >
+                        <img src="Foto Sepeda/bmx.png"
+                             alt="Sepeda BMX"
+                             width="120"
+                             height="120"
+                             loading="lazy">
                         <figcaption>BMX</figcaption>
                     </figure>
 
-                    <h3>BMX</h3>
-                    <p>Rangka kecil dan kuat.</p>
-                    <p>Freestyle dan melakukan berbagai trik.</p>
+                    <div class="kartu-content">
+                        <span class="kartu-label">BMX</span>
+                        <h3>BMX</h3>
+                        <p>
+                            Sepeda berukuran kecil dan kuat yang
+                            sering digunakan untuk freestyle,
+                            trik, maupun lintasan khusus BMX.
+                        </p>
+                    </div>
                 </article>
 
                 <article class="kartu">
                     <figure>
-                        <img
-                            src="Foto Sepeda/fixie.png"
-                            alt="Sepeda Fixie dengan desain sederhana"
-                            width="120"
-                            height="120"
-                        >
+                        <img src="Foto Sepeda/fixie.png"
+                             alt="Sepeda Fixie"
+                             width="120"
+                             height="120"
+                             loading="lazy">
                         <figcaption>Fixie</figcaption>
                     </figure>
 
-                    <h3>Fixie</h3>
-                    <p>Memiliki satu gear dan desain sederhana.</p>
-                    <p>Bersepeda di daerah perkotaan.</p>
+                    <div class="kartu-content">
+                        <span class="kartu-label">FIXIE</span>
+                        <h3>Fixie</h3>
+                        <p>
+                            Sepeda dengan sistem gear tetap yang
+                            memiliki desain sederhana dan banyak
+                            digunakan untuk bersepeda di perkotaan.
+                        </p>
+                    </div>
                 </article>
 
             </div>
         </section>
 
+        <!-- kegunaan sepeda -->
+        <section id="kegunaan-sepeda" class="section">
+            <div class="section-heading">
+                <span class="section-label">INFORMATION</span>
+                <h2>Kegunaan Sepeda</h2>
+                <p>
+                    Setiap jenis sepeda memiliki karakteristik
+                    yang sesuai dengan kebutuhan pengguna.
+                </p>
+            </div>
 
-        <section id="form-sepeda">
-            <h2>Form Informasi Sepeda</h2>
+            <div class="tabel-wrapper">
+                <table>
+                    <caption>
+                        Perbandingan Jenis dan Kegunaan Sepeda
+                    </caption>
 
-            <p>
-                Masukkan informasi mengenai sepeda yang ingin kamu tambahkan.
-            </p>
+                    <thead>
+                        <tr>
+                            <th scope="col">Jenis Sepeda</th>
+                            <th scope="col">Karakteristik</th>
+                            <th scope="col">Kegunaan</th>
+                        </tr>
+                    </thead>
 
-            <form action="/simpan" method="post">
+                    <tbody>
+                        <tr>
+                            <th scope="row">MTB</th>
+                            <td>
+                                Kuat dan memiliki ban dengan
+                                tapak yang lebih kasar.
+                            </td>
+                            <td>
+                                Jalur tanah dan medan berbatu.
+                            </td>
+                        </tr>
 
-                <div class="form-kolom">
-                    <label for="nama">Nama Sepeda</label>
-                    <input
-                        type="text"
-                        id="nama"
-                        name="nama"
-                        required
-                    >
-                    <p class="pesan-galat">
-                        Nama sepeda wajib diisi.
-                    </p>
+                        <tr>
+                            <th scope="row">Road Bike</th>
+                            <td>
+                                Ringan dengan ban yang tipis.
+                            </td>
+                            <td>
+                                Jalan aspal dan perjalanan jarak jauh.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">BMX</th>
+                            <td>
+                                Berukuran kecil dan kokoh.
+                            </td>
+                            <td>
+                                Freestyle dan berbagai trik.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Fixie</th>
+                            <td>
+                                Memiliki sistem gear tetap.
+                            </td>
+                            <td>
+                                Bersepeda di area perkotaan.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- form -->
+        <section id="tambah-sepeda" class="section">
+            <div class="section-heading">
+                <span class="section-label">FORM</span>
+                <h2>Tambah Jenis Sepeda</h2>
+                <p>
+                    Masukkan informasi sepeda yang ingin ditambahkan.
+                </p>
+            </div>
+
+            <form class="form-sepeda">
+                <div class="form-group">
+                    <label for="nama-sepeda">Nama Sepeda</label>
+                    <input type="text"
+                           id="nama-sepeda"
+                           name="nama-sepeda"
+                           placeholder="Contoh: Mountain Bike"
+                           required>
                 </div>
 
-                <div class="form-kolom">
-                    <label for="jenis">Jenis Sepeda</label>
-                    <input
-                        type="text"
-                        id="jenis"
-                        name="jenis"
-                        required
-                    >
-                    <p class="pesan-galat">
-                        Jenis sepeda wajib diisi.
-                    </p>
+                <div class="form-group">
+                    <label for="jenis-sepeda">Jenis Sepeda</label>
+                    <select id="jenis-sepeda"
+                            name="jenis-sepeda"
+                            required>
+                        <option value="">Pilih jenis sepeda</option>
+                        <option value="mtb">MTB</option>
+                        <option value="road-bike">Road Bike</option>
+                        <option value="bmx">BMX</option>
+                        <option value="fixie">Fixie</option>
+                    </select>
                 </div>
 
-                <div class="form-kolom">
+                <div class="form-group">
                     <label for="kegunaan">Kegunaan</label>
-                    <input
-                        type="text"
-                        id="kegunaan"
-                        name="kegunaan"
-                        required
-                    >
-                    <p class="pesan-galat">
-                        Kegunaan wajib diisi.
-                    </p>
+                    <textarea id="kegunaan"
+                              name="kegunaan"
+                              rows="4"
+                              placeholder="Jelaskan kegunaan sepeda..."
+                              required></textarea>
                 </div>
 
-                <button type="submit">Kirim</button>
-
+                <button type="submit" class="button-submit">
+                    Tambah Sepeda
+                </button>
             </form>
         </section>
 
     </main>
 
-
-    <footer id="tentang">
-        <p>Zulfa Faiz Mahmasoni · 25523237 · 2026</p>
+    <!-- footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Dibuat oleh <strong>Zulfa Faiz Mahmasoni</strong></p>
+            <p>NIM: 25523237</p>
+        </div>
     </footer>
 
 </body>
