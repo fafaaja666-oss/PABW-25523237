@@ -1,0 +1,520 @@
+/* ==========================================================
+   TEMA.CSS  (Pertemuan 5)
+   Hanya warna, bayangan, dan hiasan. Semua posisi dan ukuran
+   kotak sudah dipindah ke layout.css dan komponen.css.
+   ========================================================== */
+
+/* kecepatan pergantian tema: ubah angka ini kalau mau lebih cepat/lambat */
+:root {
+    --durasi-tema: .6s;
+    --transisi-warna:
+        background-color var(--durasi-tema) ease,
+        color var(--durasi-tema) ease,
+        border-color var(--durasi-tema) ease,
+        box-shadow var(--durasi-tema) ease;
+}
+
+/* semua elemen berganti warna dengan halus */
+*, *::before, *::after {
+    transition: var(--transisi-warna);
+}
+
+
+/* tombol tema */
+.pengalih-tema {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tombol-tema {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-fg);
+    cursor: pointer;
+    font-size: var(--text-sm);
+}
+
+.tombol-tema:hover {
+    border-color: var(--color-primary);
+}
+
+.pengalih-tema:focus-visible + .tombol-tema {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+
+/* tema: ikut sistem, tombol membalik pilihan sistem
+   - sistem terang  -> dicentang = gelap
+   - sistem gelap   -> dicentang = terang */
+@media (prefers-color-scheme: dark) {
+    :root:not(:has(#tema:checked)) {
+        --color-bg: #101214;
+        --color-fg: #e5e7e9;
+        --color-surface: #181b1e;
+        --color-border: #34393e;
+        --color-primary: #e5e7e9;
+        --color-danger: #ff7a7a;
+        --color-focus: #78d69b;
+        --shadow-1: 0 1px 3px rgba(0, 0, 0, .45);
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    :root:has(#tema:checked) {
+        --color-bg: #101214;
+        --color-fg: #e5e7e9;
+        --color-surface: #181b1e;
+        --color-border: #34393e;
+        --color-primary: #e5e7e9;
+        --color-danger: #ff7a7a;
+        --color-focus: #78d69b;
+        --shadow-1: 0 1px 3px rgba(0, 0, 0, .45);
+    }
+}
+
+
+/* warna halaman */
+body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+}
+
+
+/* navbar */
+.header {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    width: 13.75rem;
+    height: 13.75rem;
+    right: -5.6rem;
+    top: -6.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+
+/* navigasi */
+.navigasi a {
+    color: var(--color-fg);
+    transition: transform .2s ease, var(--transisi-warna);
+}
+
+.navigasi a:hover {
+    color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+
+/* menu samping */
+.sisi {
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: var(--color-fg);
+    box-shadow: var(--shadow-1);
+}
+
+.sisi__judul {
+    color: var(--color-fg);
+}
+
+.sisi__menu a {
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--color-fg);
+    transition: var(--transisi-warna);
+}
+
+.sisi__menu a:hover {
+    border-color: var(--color-border);
+    background: var(--color-bg);
+}
+
+.sisi__catatan {
+    color: var(--color-fg);
+    font-size: var(--text-sm);
+    opacity: .75;
+}
+
+
+/* hero */
+.hero-dashboard {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    background: var(--color-surface);
+    color: var(--color-fg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+}
+
+.hero-dashboard::before {
+    content: "";
+    position: absolute;
+    width: 21.9rem;
+    height: 21.9rem;
+    right: -9.4rem;
+    top: -10rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+}
+
+.hero-dashboard::after {
+    content: "";
+    position: absolute;
+    width: 12.5rem;
+    height: 12.5rem;
+    left: 38%;
+    bottom: -8.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+}
+
+
+/* teks hero */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-fg);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+}
+
+.live-dot {
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--color-focus);
+    box-shadow: 0 0 12px rgba(120, 214, 155, .7);
+    animation: livePulse 2s ease-in-out infinite;
+}
+
+.hero-dashboard h2 {
+    max-width: 40rem;
+    color: var(--color-fg);
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -.045em;
+}
+
+.hero-dashboard p {
+    max-width: 32rem;
+    color: var(--color-fg);
+    line-height: 1.7;
+}
+
+
+/* tombol hero */
+.hero-button {
+    display: inline-block;
+    padding: .85rem 1.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-bg);
+    font-size: .85rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform .2s ease, var(--transisi-warna);
+}
+
+.hero-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+}
+
+.hero-button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+}
+
+
+/* gambar hero */
+.hero-visual {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    width: min(100%, 16.9rem);
+    aspect-ratio: 1;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    box-shadow: 0 0 80px rgba(255, 255, 255, .04);
+}
+
+.hero-visual img {
+    position: relative;
+    z-index: 2;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 20px rgba(0, 0, 0, .45));
+    animation: bikeFloat 6s ease-in-out infinite;
+}
+
+
+/* statistik */
+.hero-stats {
+    position: relative;
+    z-index: 3;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-fg);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+
+.hero-stats div {
+    white-space: nowrap;
+}
+
+.hero-stats strong {
+    color: var(--color-fg);
+    font-size: 1.2rem;
+}
+
+.hero-stat-main span {
+    font-size: .6rem;
+}
+
+
+/* bagian */
+.section {
+    scroll-margin-top: 2rem;
+}
+
+.section-label {
+    color: var(--color-fg);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    color: var(--color-fg);
+}
+
+
+/* kartu */
+.kartu {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: var(--color-fg);
+    box-shadow: var(--shadow-1);
+    transition: transform .25s ease, var(--transisi-warna);
+}
+
+.kartu:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-primary);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, .3);
+}
+
+.kartu__gambar {
+    overflow: hidden;
+    background: var(--color-bg);
+}
+
+.kartu img {
+    transition: transform .3s ease;
+}
+
+.kartu:hover img {
+    transform: scale(1.05);
+}
+
+.kartu__label {
+    color: var(--color-fg);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.kartu__tautan {
+    color: var(--color-fg);
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.kartu__judul {
+    color: var(--color-fg);
+}
+
+.kartu__isi p {
+    color: var(--color-fg);
+    line-height: 1.6;
+}
+
+
+/* tabel */
+.tabel-wrapper {
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+}
+
+table {
+    background: var(--color-surface);
+    color: var(--color-fg);
+}
+
+caption {
+    color: var(--color-fg);
+    font-weight: 700;
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-fg);
+    vertical-align: top;
+}
+
+th {
+    color: var(--color-fg);
+    background: var(--color-bg);
+}
+
+tbody tr {
+    transition: var(--transisi-warna);
+}
+
+tbody tr:hover {
+    background: var(--color-bg);
+}
+
+
+/* form */
+.form-group label {
+    color: var(--color-fg);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-fg);
+    transition: var(--transisi-warna);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--color-fg);
+    opacity: .55;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 3px rgba(120, 214, 155, .12);
+}
+
+
+/* tombol form */
+.button-submit {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-bg);
+    background: var(--color-primary);
+    font-weight: 800;
+    transition: transform .2s ease, var(--transisi-warna);
+}
+
+.button-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+}
+
+
+/* footer */
+.footer {
+    color: var(--color-fg);
+}
+
+
+/* animasi */
+@keyframes bikeFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.03);
+    }
+}
+
+/* slider sepeda: 4 foto x 4 detik = 16 detik per putaran.
+   Tiap foto diam 3,2 detik, lalu bergeser 0,8 detik dengan easing halus. */
+.slider__track {
+    animation: sliderSepeda 16s cubic-bezier(.65, 0, .35, 1) infinite;
+    will-change: transform;
+}
+
+/* slider tetap jalan walau "kurangi gerakan" aktif (tidak seperti animasi
+   hiasan lain), tapi bisa dihentikan dengan mengarahkan kursor atau fokus */
+.hero-visual:hover .slider__track,
+.hero-visual:focus-within .slider__track {
+    animation-play-state: paused;
+}
+
+@keyframes sliderSepeda {
+    0%, 20%  { transform: translateX(0); }
+    25%, 45% { transform: translateX(-20%); }
+    50%, 70% { transform: translateX(-40%); }
+    75%, 95% { transform: translateX(-60%); }
+    100%     { transform: translateX(-80%); }
+}
+
+@keyframes livePulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .35;
+    }
+}
+
+
+/* matikan animasi kalau pengguna memilih reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none;
+    }
+
+    .hero-visual img,
+    .live-dot,
+    .kartu,
+    .kartu img,
+    .hero-button,
+    .navigasi a {
+        animation: none;
+        transition: none;
+    }
+}
