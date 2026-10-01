@@ -53,3 +53,26 @@ Topik halaman saya: Macam-Macam Sepeda dengan penerapan Flexbox dan Grid.
 ### Catatan penggunaan AI
 
 AI digunakan sebagai alat bantu dalam membuat dan memperbaiki struktur CSS serta ketika terdapat kode yang mengalami error.
+
+## Pertemuan 6 — Layout Responsif Mobile-First
+
+Topik halaman saya: Macam-Macam Sepeda dengan penerapan layout responsif menggunakan pendekatan Mobile-First.
+
+* Judul halaman: Macam-Macam Sepeda
+* Deskripsi: Mengatur tampilan halaman agar dapat menyesuaikan ukuran layar mulai dari ponsel, tablet, hingga desktop
+* Tautan navigasi: Daftar Sepeda, Kegunaan, Tambah Sepeda
+* Bagian utama: Jenis Sepeda, Daftar Sepeda, Kegunaan Sepeda, Form Tambah Jenis Sepeda
+* Layout dasar: Satu kolom untuk layar sempit menggunakan pendekatan Mobile-First
+* Navbar: Menyesuaikan susunan judul, menu navigasi, dan tombol tema pada layar sempit
+* Hero: Berubah menjadi satu kolom pada layar kecil dan kembali menjadi dua kolom pada layar desktop
+* Galeri: Satu kolom pada layar kecil, dua kolom mulai `48rem`, dan tiga kolom mulai `60rem`
+* Menu samping: Berubah menjadi menu horizontal pada layar kecil dan kembali menjadi kolom pada layar desktop
+* Gambar: Menggunakan `max-width: 100%` agar tidak keluar dari batas layar
+* Tabel: Menggunakan pembungkus dengan `overflow-x: auto` agar dapat digulir secara horizontal tanpa menyebabkan halaman ikut bergeser
+* Responsif: Diuji pada lebar layar 360 px, 768 px, dan 1.280 px
+* Berkas pendukung: tokens.css, base.css, layout.css, komponen.css, tema.css, responsif.css, mtb.png, roadbike.png, bmx.png, fixie.png
+* Bukti pengujian: screenshot lebar 360 px, 768 px, dan 1.280 px
+
+### Catatan penggunaan AI
+
+AI digunakan sebagai alat bantu dalam membuat dan memperbaiki struktur CSS responsif serta ketika terdapat kode yang mengalami error.
