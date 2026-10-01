@@ -1,0 +1,238 @@
+/* ==========================================================
+   LAYOUT.CSS  (Pertemuan 5)
+   Kerangka halaman dijaga GRID, baris di dalamnya dijaga FLEX.
+   Jarak antar item memakai gap. Tidak ada float.
+   ========================================================== */
+
+
+/* ---------- A. kerangka halaman: tiga baris ---------- */
+.page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;   /* cadangan untuk peramban lama */
+    min-height: 100dvh;
+    padding-inline: var(--space-4);
+}
+
+
+/* ---------- B. navbar: flex satu baris ---------- */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    padding-block: var(--space-4);
+}
+
+.navbar__judul {
+    /* basis 12rem: judul yang memanjang tumbuh dan membungkus
+       di dalam kotaknya sendiri, tidak mendorong menu turun */
+    flex: 1 1 12rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.navbar h1 {
+    font-size: var(--text-xl);
+    overflow-wrap: anywhere;
+}
+
+.navigasi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+}
+
+.navigasi a {
+    padding: var(--space-1) var(--space-2);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.tombol-tema {
+    flex: none;
+}
+
+
+/* ---------- B. isi halaman: grid dua kolom + area bernama ---------- */
+.isi {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    grid-template-areas:
+        "sisi utama"
+        "sisi bawah";
+    align-content: start;
+    gap: var(--space-6);
+    padding-block: var(--space-6);
+}
+
+.sisi {
+    grid-area: sisi;
+    align-self: start;
+    position: sticky;
+    top: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+}
+
+.utama {
+    grid-area: utama;
+    min-width: 0;          /* kolom 1fr boleh menyusut, tabel tidak melebarkan halaman */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.bawah {
+    grid-area: bawah;
+    min-width: 0;
+}
+
+
+/* ---------- menu samping: kolom ---------- */
+.sisi__menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+}
+
+.sisi__menu a {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    text-decoration: none;
+}
+
+
+/* ---------- bagian dan judul bagian: flex kolom + gap ---------- */
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+
+/* ---------- hero: grid dua kolom, statistik memakai span ---------- */
+.hero-dashboard {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-6);
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.hero-dashboard h2 {
+    overflow-wrap: anywhere;
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 15rem;
+    min-width: 0;
+}
+
+.hero-visual img {
+    width: min(100%, 20rem);
+}
+
+/* slider sepeda: lintasan 5 slide (4 foto + salinan foto pertama
+   supaya putarannya menyambung mulus), lebar 500% dari jendela */
+.slider {
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
+.slider__track {
+    display: flex;
+    width: 500%;
+}
+
+.slider__slide {
+    flex: 0 0 20%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-stats {
+    grid-column: span 2;          /* menempati kedua kolom hero */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+    padding-top: var(--space-4);
+}
+
+.hero-stat-main {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ---------- form: grid, textarea memakai lebar penuh ---------- */
+.form-sepeda {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-4);
+    max-width: 40rem;
+}
+
+.form-group--lebar,
+.form-sepeda .button-submit {
+    grid-column: 1 / -1;          /* semua jalur, aman di satu kolom maupun dua kolom */
+}
+
+.form-sepeda .button-submit {
+    justify-self: start;
+}
+
+
+/* ---------- tabel: gulir di dalam kotaknya sendiri ---------- */
+.tabel-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* ---------- footer: flex ---------- */
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+}
+
+
+/* ---------- layar sempit ----------
+   Blok media query lama milik Pertemuan 5 dipindahkan ke
+   responsif.css (Pertemuan 6) dan ditulis ulang mobile-first
+   dengan min-width, supaya gaya dasar berlaku untuk layar sempit. */
