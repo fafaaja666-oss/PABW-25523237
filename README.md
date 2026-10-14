@@ -76,3 +76,26 @@ Topik halaman saya: Macam-Macam Sepeda dengan penerapan layout responsif menggun
 ### Catatan penggunaan AI
 
 AI digunakan sebagai alat bantu dalam membuat dan memperbaiki struktur CSS responsif serta ketika terdapat kode yang mengalami error.
+
+## Pertemuan 8 — JavaScript Modern ES6+, Struktur Data, dan Array Methods
+
+Topik halaman saya: Macam-Macam Sepeda, dengan isi halaman yang dibuat dari data JavaScript.
+
+* Judul halaman: Macam-Macam Sepeda
+* Deskripsi: Isi halaman (identitas, daftar sepeda, tabel kegunaan) tidak lagi ditulis tangan di HTML, melainkan dibuat dari data di `js/app.js`
+* Cara menjalankan: dibuka lewat server lokal (Live Server atau `python3 -m http.server 8000`), bukan klik dua kali, karena memakai `<script type="module">`
+* Penghubung skrip: satu baris `<script type="module" src="js/app.js"></script>` sebelum `</body>` pada `profil.html`
+* Data: objek `profil` (nama, NIM, peran, topik, keahlian, jumlah proyek) dan array of object `daftarProyek` (empat jenis sepeda)
+* Deklarasi: `const` untuk data yang tidak ditunjuk ulang dan `let` untuk penghitung `jumlahDicatat` yang berubah
+* Template literal: menyusun kalimat perkenalan, kartu sepeda, dan baris tabel
+* Operator aman: `profil.alamat?.kota ?? "belum diisi"` agar tidak galat saat data belum ada
+* Fungsi murni: `buatPerkenalan`, `formatKeahlian`, `buatKartuSepeda`, dan `buatBarisTabel`
+* Array methods: `map` (kartu, baris tabel, daftar judul), `filter` (sepeda yang sudah selesai), dan `find` (satu sepeda berdasarkan id)
+* Salinan data: `{ ...profil }` dan `[...daftarProyek].sort()` agar data asli tidak berubah
+* Penanganan galat: fungsi `ambilElemen` mencetak `console.error` bila selektor tidak menemukan elemen
+* Berkas pendukung: profil.html, js/app.js, tokens.css, base.css, layout.css, komponen.css, tema.css, responsif.css, mtb.png, roadbike.png, bmx.png, fixie.png
+* Bukti pengujian: tiga tangkapan layar Console (saat galat, setelah diperbaiki, dan data tampil sebagai tabel) di folder `screenshots/`
+
+### Catatan penggunaan AI
+
+AI digunakan sebagai alat bantu untuk menemukan penyebab Console kosong (baris `<script>` belum ada di `profil.html`), serta membantu merapikan README ini. 
