@@ -98,4 +98,48 @@ Topik halaman saya: Macam-Macam Sepeda, dengan isi halaman yang dibuat dari data
 
 ### Catatan penggunaan AI
 
-AI digunakan sebagai alat bantu untuk menemukan penyebab Console kosong (baris `<script>` belum ada di `profil.html`), serta membantu merapikan README ini. 
+AI digunakan sebagai alat bantu untuk menemukan penyebab Console kosong (baris `<script>` belum ada di `profil.html`), serta membantu merapikan README ini.
+
+## Pertemuan 9 — DOM, Event, dan Validasi Form
+
+Topik halaman saya: Macam-Macam Sepeda, dengan halaman yang disusun dan diubah lewat DOM serta bereaksi terhadap aksi pengguna.
+
+* Judul halaman: Macam-Macam Sepeda
+* Deskripsi: Kartu sepeda, tabel kegunaan, dan ringkasan jumlah sepeda digambar dari data oleh JavaScript, lalu dapat disaring dan ditambah lewat formulir
+* Cara menjalankan: lewat server lokal (Live Server atau `python3 -m http.server 8000`), bukan klik dua kali
+* Pembagian berkas: `js/app.js` berisi data dan fungsi murni (tidak menyentuh halaman), sedangkan `js/dom.js` adalah satu-satunya berkas yang menyentuh halaman; `profil.html` memuat keduanya sebagai `<script type="module">`
+* Data: `daftarProyek` mendapat kolom baru `kategori` (`offroad`, `aspal`, `freestyle`), dan `buatProyekBaru` mengubah isian formulir menjadi satu objek sepeda
+* Pemilih elemen yang aman: `ambilElemen` melempar galat berpesan jelas bila id atau class tidak ditemukan di `profil.html`
+* Menyusun elemen: `buatElemen`, `buatKartu`, dan `buatBarisTabel` memakai `createElement` dan `textContent`, bukan `innerHTML`
+* Render dari data: satu fungsi `render` yang mengosongkan wadah lebih dulu, memeriksa keadaan kosong, lalu menggambar kartu sekali lewat `DocumentFragment`
+* Filter kategori: satu pendengar klik di induk tombol (event delegation) dengan `closest("button")`, serta `aria-pressed` dan kelas `aktif` pada tombol terpilih
+* Keadaan kosong: pesan "Tidak ada proyek pada kategori itu." tampil bila hasil saringan kosong
+* Formulir: `submit` memakai `preventDefault`; validasi per kolom lewat `validasiNama`, `validasiJenis`, dan `validasiKegunaan`, dengan pesan galat di bawah kolom, `aria-invalid`, dan tombol kirim yang menunggu seluruh kolom sah
+* Penambahan data: sepeda baru masuk ke salinan data (`[...daftarProyek]`) tanpa mengubah data asli di `app.js`, lalu halaman disegarkan lewat `segarkan()`
+* Berkas pendukung: profil.html, js/app.js, js/dom.js, tokens.css, base.css, layout.css, komponen.css, tema.css, responsif.css, mtb.png, roadbike.png, bmx.png, fixie.png
+* Bukti pengujian: tangkapan layar di folder `screenshots/`: tampilan awal 1.280 px, lebar 360 px, filter offroad, filter freestyle, keadaan kosong, validasi galat, tambah berhasil, tema gelap, serta dua kasus lembar E (`e1-kartu-berlipat`, `e2-pemilih-null`)
+
+### Catatan penggunaan AI
+
+AI digunakan sebagai alat bantu ketika terdapat kode yang mengalami error serta membantu merapikan README ini.
+
+## Pertemuan 10 — JavaScript Asinkron: fetch, Promise, dan JSON
+
+Topik halaman saya: Macam-Macam Sepeda, dengan seksi baru "Notisia Terbaru" yang datanya diambil lewat `fetch`.
+
+* Judul halaman: Macam-Macam Sepeda
+* Deskripsi: Halaman P9 ditambah satu seksi berita sepeda yang diambil dari berkas `notisia.json` memakai `fetch`, lalu digambar sebagai kartu lengkap dengan keadaan memuat, berhasil, gagal, dan kosong
+* Cara menjalankan: lewat server lokal (Live Server atau `python3 -m http.server 8000`), bukan klik dua kali, karena `fetch` dan modul ES tidak bekerja lewat `file://`
+* Sumber data: `notisia.json`, larik berisi empat notisia (satu per jenis sepeda) dengan kunci `id`, `title`, dan `body`
+* Lapisan data: `js/api.js` menetapkan alamat satu kali (`ALAMAT`), memanggil `fetch`, memeriksa `respons.ok` sebelum `respons.json()` dibaca, dan mengekspor fungsi `ambilNotisia`
+* Pembacaan JSON: `respons.json()` untuk membaca balasan, serta `JSON.parse(JSON.stringify(data))` sebagai uji bolak-balik teks dan nilai
+* Penanganan galat: satu `try/catch` di `ambilNotisia` yang mencatat dan melempar ulang galat, ditambah `try/catch` kedua di `tampilkanNotisia` (`js/dom.js`) yang menampilkan pesan galat di halaman, bukan hanya di Console
+* Lapisan tampilan: `gambar(daftar)` mengosongkan wadah, menggambar kartu dengan `textContent`, dan menampilkan "Belum ada notisia." bila larik kosong
+* Empat keadaan antarmuka: `Memuat...`, empat kartu notisia, `Gagal memuat data: <pesan galat>` (kotak merah), dan `Belum ada notisia.`
+* Batas lapisan: kata `fetch` hanya ada di `js/api.js`; `js/app.js` tidak diubah, dan pemanggil `ambilNotisia` adalah `js/dom.js`
+* Tiga kasus sulit yang dicoba: status 404 tanpa pemeriksaan `respons.ok`, `await` di dalam fungsi biasa (`Unexpected reserved word`), dan badan balasan yang bukan JSON (`Unexpected token '<'`)
+* Berkas pendukung: profil.html, notisia.json, js/api.js, js/app.js, js/dom.js, tokens.css, base.css, layout.css, komponen.css, tema.css, responsif.css, mtb.png, roadbike.png, bmx.png, fixie.png
+
+### Catatan penggunaan AI
+
+AI digunakan sebagai alat bantu untuk menambahkan seksi Notisia pada `profil.html` beserta gaya CSS-nya, menulis fungsi `gambar` dan `tampilkanNotisia` di `js/dom.js`, membuat isi `notisia.json`, menjalankan pengujian di Chromium dan mengambil tangkapan layar, serta mengisi lembar worksheet dan merapikan README ini. 
