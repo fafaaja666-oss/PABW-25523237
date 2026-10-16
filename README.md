@@ -140,6 +140,39 @@ Topik halaman saya: Macam-Macam Sepeda, dengan seksi baru "Notisia Terbaru" yang
 * Tiga kasus sulit yang dicoba: status 404 tanpa pemeriksaan `respons.ok`, `await` di dalam fungsi biasa (`Unexpected reserved word`), dan badan balasan yang bukan JSON (`Unexpected token '<'`)
 * Berkas pendukung: profil.html, notisia.json, js/api.js, js/app.js, js/dom.js, tokens.css, base.css, layout.css, komponen.css, tema.css, responsif.css, mtb.png, roadbike.png, bmx.png, fixie.png
 
+## Pertemuan 11 — Modul, State, dan Penyimpanan Data
+
+Pada pertemuan ini, halaman Macam-Macam Sepeda diperbaiki dengan membagi kode JavaScript menjadi beberapa file agar lebih mudah dibaca dan dikelola. Selain itu, state digunakan untuk menyimpan kondisi halaman, sedangkan `localStorage` digunakan untuk mengingat pilihan kategori pengguna.
+
+* `js/data.js`: Menyimpan data sepeda dan fungsi untuk mengolah data.
+* `js/state.js`: Mengatur state aplikasi serta menyimpan dan membaca pilihan pengguna.
+* `js/dom.js`: Mengatur tampilan halaman berdasarkan state yang digunakan.
+* `js/events.js`: Mengatur interaksi pengguna, seperti ketika tombol filter ditekan.
+* `js/app.js`: Menghubungkan semua modul agar aplikasi dapat berjalan.
+* Impor modul: Menggunakan `import` dan `export` dengan jalur file yang sesuai.
+* Pengelolaan state: Kondisi halaman disimpan dalam satu objek `state` agar lebih mudah dikelola.
+* Tampilan halaman: Fungsi `render(state)` digunakan untuk menampilkan halaman sesuai kondisi aplikasi.
+* Penyimpanan pilihan: Kategori yang dipilih pengguna disimpan menggunakan `localStorage` dengan kunci `pabw-p11`.
+* Penanganan data: Jika data simpanan rusak atau versinya tidak sesuai, aplikasi kembali menggunakan nilai bawaan agar halaman tetap berjalan.
+* Tombol atur ulang: Digunakan untuk menghapus pilihan yang tersimpan dan mengembalikan halaman ke kondisi awal.
+* Hasil pengujian: Filter dan formulir tetap berjalan, serta aplikasi dapat menangani data simpanan yang rusak tanpa berhenti.
+* Berkas pendukung: `profil.html`, `js/data.js`, `js/state.js`, `js/dom.js`, `js/events.js`, `js/app.js`, berkas CSS, dan gambar sepeda.
+
 ### Catatan penggunaan AI
 
-AI digunakan sebagai alat bantu untuk menambahkan seksi Notisia pada `profil.html` beserta gaya CSS-nya, menulis fungsi `gambar` dan `tampilkanNotisia` di `js/dom.js`, membuat isi `notisia.json`, menjalankan pengujian di Chromium dan mengambil tangkapan layar, serta mengisi lembar worksheet dan merapikan README ini. 
+AI digunakan sebagai alat bantu untuk memahami struktur modul JavaScript, memperbaiki kode yang mengalami error, dan membantu pengujian. Hasil pekerjaan diperiksa kembali agar setiap modul dan fitur dapat berjalan sesuai kebutuhan.
+
+## Pertemuan 12 — Persiapan Lingkungan Node.js
+
+Pada pertemuan ini, dilakukan persiapan lingkungan pengembangan JavaScript dengan memasang Node.js versi LTS. Setelah instalasi selesai, versi Node.js dan npm diperiksa melalui terminal untuk memastikan keduanya dapat digunakan.
+
+* Instalasi: Memasang Node.js versi LTS pada laptop.
+* Pemeriksaan Node.js: Menggunakan perintah `node -v` untuk melihat versi Node.js yang terpasang.
+* Pemeriksaan npm: Menggunakan perintah `npm -v` untuk melihat versi npm yang tersedia.
+* Hasil pemeriksaan Node.js: `v24.22.0`.
+* Hasil pemeriksaan npm: `11.19.1`.
+* Hasil akhir: Node.js dan npm berhasil dikenali melalui terminal dan siap digunakan untuk kebutuhan pengembangan JavaScript selanjutnya.
+
+### Catatan penggunaan AI
+
+AI digunakan sebagai alat bantu untuk memahami langkah instalasi Node.js dan penggunaan perintah pada terminal. Proses instalasi dan pemeriksaan versi dilakukan langsung pada laptop.
