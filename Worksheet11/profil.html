@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Macam-Macam Sepeda</title>
+
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="komponen.css">
+    <link rel="stylesheet" href="tema.css">
+    <link rel="stylesheet" href="responsif.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- BARIS 1: kepala halaman (navbar, flex) -->
+    <header class="header navbar">
+
+        <div class="navbar__judul">
+            <h1>Macam-Macam Sepeda</h1>
+            <p>Mengenal berbagai jenis sepeda dan kegunaannya</p>
+        </div>
+
+        <nav class="navigasi" aria-label="Navigasi utama">
+            <a href="#daftar-sepeda">Daftar Sepeda</a>
+            <a href="#kegunaan-sepeda">Kegunaan</a>
+            <a href="#tambah-sepeda">Tambah Sepeda</a>
+        </nav>
+
+        <input type="checkbox" id="tema" class="pengalih-tema">
+        <label for="tema" class="tombol-tema">Tema gelap</label>
+
+    </header>
+
+
+    <!-- BARIS 2: isi (grid dua kolom, area: sisi | utama | bawah) -->
+    <main class="isi">
+
+        <aside class="sisi" aria-labelledby="judul-sisi">
+
+            <h2 id="judul-sisi" class="sisi__judul">Jenis Sepeda</h2>
+
+            <ul class="sisi__menu">
+                <li><a href="#mtb">Mountain Bike</a></li>
+                <li><a href="#road">Road Bike</a></li>
+                <li><a href="#bmx">BMX</a></li>
+                <li><a href="#fixie">Fixie</a></li>
+            </ul>
+
+            <p class="sisi__catatan">
+                Empat jenis sepeda dalam koleksi ini.
+            </p>
+
+        </aside>
+
+
+        <div class="utama">
+
+            <section class="hero-dashboard" aria-labelledby="hero-title">
+
+                <div class="hero-content">
+
+                    <span class="hero-badge">
+                        <span class="live-dot"></span>
+                        BIKE COLLECTION
+                    </span>
+
+                    <h2 id="hero-title">
+                        Temukan Sepeda<br>
+                        yang Sesuai Gayamu
+                    </h2>
+
+                    <p>
+                        Jelajahi berbagai jenis sepeda, mulai dari MTB,
+                        Road Bike, BMX, hingga Fixie.
+                    </p>
+
+                    <a href="#daftar-sepeda" class="hero-button">
+                        Lihat Koleksi
+                    </a>
+
+                </div>
+
+
+                <div class="hero-visual">
+
+                    <img
+                        src="Foto Sepeda/mtb.png"
+                        alt="Sepeda MTB"
+                        width="240"
+                        height="240"
+                        fetchpriority="high"
+                    >
+
+                </div>
+
+
+                <div class="hero-stats">
+
+                    <div class="hero-stat-main">
+                        <strong>04</strong>
+                        <span>JENIS SEPEDA</span>
+                    </div>
+
+                    <div>MTB</div>
+                    <div>ROAD</div>
+                    <div>BMX</div>
+                    <div>FIXIE</div>
+
+                </div>
+
+            </section>
+
+
+            <section id="daftar-sepeda" class="section">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        COLLECTION
+                    </span>
+
+                    <h2>Daftar Sepeda</h2>
+
+                    <p>
+                        Berikut beberapa jenis sepeda yang memiliki
+                        karakteristik dan fungsi berbeda.
+                    </p>
+
+                </div>
+
+
+                <div id="filter" class="filter" role="group" aria-label="Filter kategori sepeda">
+                    <button type="button" data-kategori="semua" class="aktif" aria-pressed="true">Semua</button>
+                    <button type="button" data-kategori="offroad" aria-pressed="false">Offroad</button>
+                    <button type="button" data-kategori="aspal" aria-pressed="false">Aspal</button>
+                    <button type="button" data-kategori="freestyle" aria-pressed="false">Freestyle</button>
+                </div>
+
+                <button type="button" id="atur-ulang" class="button-reset">Atur ulang pilihan</button>
+
+                <ul id="daftar" class="galeri"></ul>
+
+                <p id="pesan-kosong" hidden>Tidak ada proyek pada kategori itu.</p>
+
+            </section>
+
+
+            <section id="kegunaan-sepeda" class="section">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        INFORMATION
+                    </span>
+
+                    <h2>Kegunaan Sepeda</h2>
+
+                    <p>
+                        Setiap jenis sepeda memiliki karakteristik
+                        yang sesuai dengan kebutuhan pengguna.
+                    </p>
+
+                </div>
+
+
+                <div class="tabel-wrapper" tabindex="0" role="region" aria-label="Tabel perbandingan sepeda, dapat digulir">
+
+                    <table>
+
+                        <caption>
+                            Perbandingan Jenis dan Kegunaan Sepeda
+                        </caption>
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Jenis Sepeda</th>
+                                <th scope="col">Karakteristik</th>
+                                <th scope="col">Kegunaan</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <section id="tambah-sepeda" class="section bawah">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    FORM
+                </span>
+
+                <h2>Tambah Jenis Sepeda</h2>
+
+                <p>
+                    Masukkan informasi sepeda yang ingin ditambahkan.
+                </p>
+
+            </div>
+
+
+            <form id="form-sepeda" class="form-sepeda" novalidate>
+
+                <div class="form-group">
+
+                    <label for="nama-sepeda">
+                        Nama Sepeda
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nama-sepeda"
+                        name="nama-sepeda"
+                        placeholder="Contoh: Mountain Bike"
+                        aria-required="true"
+                        aria-describedby="galat-nama"
+                    >
+
+                    <p class="pesan-galat" id="galat-nama"></p>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="jenis-sepeda">
+                        Jenis Sepeda
+                    </label>
+
+                    <select
+                        id="jenis-sepeda"
+                        name="jenis-sepeda"
+                        aria-required="true"
+                        aria-describedby="galat-jenis"
+                    >
+
+                        <option value="">
+                            Pilih jenis sepeda
+                        </option>
+
+                        <option value="mtb">
+                            MTB
+                        </option>
+
+                        <option value="road-bike">
+                            Road Bike
+                        </option>
+
+                        <option value="bmx">
+                            BMX
+                        </option>
+
+                        <option value="fixie">
+                            Fixie
+                        </option>
+
+                    </select>
+
+                    <p class="pesan-galat" id="galat-jenis"></p>
+
+                </div>
+
+
+                <div class="form-group form-group--lebar">
+
+                    <label for="kegunaan">
+                        Kegunaan
+                    </label>
+
+                    <textarea
+                        id="kegunaan"
+                        name="kegunaan"
+                        rows="4"
+                        placeholder="Jelaskan kegunaan sepeda..."
+                        aria-required="true"
+                        aria-describedby="galat-kegunaan"
+                    ></textarea>
+
+                    <p class="pesan-galat" id="galat-kegunaan"></p>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="button-submit"
+                >
+                    Tambah Sepeda
+                </button>
+
+                <p id="status-form" class="status-form" role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- BARIS 3: kaki halaman (flex) -->
+    <footer class="footer">
+
+        <p>
+            Dibuat oleh
+            <strong>Zulfa Faiz Mahmasoni</strong>
+        </p>
+
+        <p>
+            NIM: 25523237
+        </p>
+
+    </footer>
+
+</div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

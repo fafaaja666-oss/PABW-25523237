@@ -1,0 +1,389 @@
+/* ==========================================================
+   KOMPONEN.CSS  (Pertemuan 5)
+   Galeri = grid adaptif tanpa media query.
+   Isi kartu = flex untuk baris, grid untuk susunan tinggi.
+   ========================================================== */
+
+
+/* ---------- galeri adaptif (C.1) ---------- */
+.galeri {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-4);
+}
+
+
+/* ---------- kartu (E.1, E.2) ---------- */
+.galeri .kartu {
+    display: grid;
+    grid-template-rows: auto 1fr auto;   /* gambar, isi lentur, kaki selalu di dasar */
+    align-content: start;
+    min-height: 14rem;
+    min-width: 0;
+}
+
+.kartu__gambar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+}
+
+.kartu__isi {
+    min-width: 0;                        /* izinkan menyusut, teks membungkus */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+}
+
+.kartu__judul {
+    overflow-wrap: anywhere;
+}
+
+/* baris kaki: label dan tautan sejajar (C.2) */
+.kartu__kaki {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* ---------- form ---------- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    font: inherit;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-fg);
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    font: inherit;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-bg);
+    cursor: pointer;
+}
+
+
+/* ---------- fokus ---------- */
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+
+/* ---------- validasi form ---------- */
+/* P9: border merah dan pesan galat kini dikontrol JavaScript (aria-invalid dan
+   kelas .pesan-galat--tampil, lihat bagian akhir berkas). */
+.pesan-galat {
+    display: none;
+    color: var(--color-danger);
+    font-size: var(--text-sm);
+}
+
+
+/* ---------- tabel ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    color: var(--color-fg);
+}
+
+caption {
+    caption-side: top;
+    padding: var(--space-3);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--color-fg);
+    text-align: left;
+}
+
+th,
+td {
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    color: var(--color-fg);
+    text-align: left;
+}
+
+thead {
+    background: var(--color-primary);
+    color: var(--color-bg);
+}
+
+
+/* ---------- gambar ---------- */
+figure img {
+    width: 7.5rem;
+    height: 7.5rem;
+    object-fit: contain;
+}
+
+figcaption {
+    font-size: var(--text-sm);
+    text-align: center;
+}
+/* ==========================================================
+   KOMPONEN.CSS  (Pertemuan 5)
+   Galeri = grid adaptif tanpa media query.
+   Isi kartu = flex untuk baris, grid untuk susunan tinggi.
+   ========================================================== */
+
+
+/* ---------- galeri adaptif (C.1) ---------- */
+.galeri {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-4);
+}
+
+
+/* ---------- kartu (E.1, E.2) ---------- */
+.galeri .kartu {
+    display: grid;
+    grid-template-rows: auto 1fr auto;   /* gambar, isi lentur, kaki selalu di dasar */
+    align-content: start;
+    min-height: 14rem;
+    min-width: 0;
+}
+
+.kartu__gambar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+}
+
+.kartu__isi {
+    min-width: 0;                        /* izinkan menyusut, teks membungkus */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+}
+
+.kartu__judul {
+    overflow-wrap: anywhere;
+}
+
+/* baris kaki: label dan tautan sejajar (C.2) */
+.kartu__kaki {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* ---------- form ---------- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    font: inherit;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-fg);
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    font: inherit;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-bg);
+    cursor: pointer;
+}
+
+
+/* ---------- fokus ---------- */
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+
+/* ---------- validasi form ---------- */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+    border-color: var(--color-danger);
+    border-width: 2px;
+}
+
+.pesan-galat {
+    display: none;
+    color: var(--color-danger);
+    font-size: var(--text-sm);
+}
+
+.form-group:has(input:user-invalid) .pesan-galat,
+.form-group:has(select:user-invalid) .pesan-galat,
+.form-group:has(textarea:user-invalid) .pesan-galat {
+    display: block;
+}
+
+
+/* ---------- tabel ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    color: var(--color-fg);
+}
+
+caption {
+    caption-side: top;
+    padding: var(--space-3);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--color-fg);
+    text-align: left;
+}
+
+th,
+td {
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    color: var(--color-fg);
+    text-align: left;
+}
+
+thead {
+    background: var(--color-primary);
+    color: var(--color-bg);
+}
+
+
+/* ---------- gambar ---------- */
+figure img {
+    width: 7.5rem;
+    height: 7.5rem;
+    object-fit: contain;
+}
+
+figcaption {
+    font-size: var(--text-sm);
+    text-align: center;
+}
+
+
+/* ==========================================================
+   PERTEMUAN 9 — interaktivitas (filter dan validasi form)
+   ========================================================== */
+
+/* wadah daftar sekarang <ul class="galeri"> */
+ul.galeri {
+    list-style: none;
+    padding: 0;
+}
+
+/* baris tombol filter (satu pendengar dipasang di induk ini) */
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.filter button {
+    background: var(--color-surface);
+    color: var(--color-fg);
+    border-color: var(--color-border);
+}
+
+/* penanda tombol aktif: JavaScript hanya menambah/melepas kelas ini */
+.aktif {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.filter button.aktif {
+    background: var(--color-primary);
+    color: var(--color-bg);
+}
+
+/* tombol kirim yang ditahan */
+.button-submit:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* pesan galat per kolom: tampil hanya bila kelasnya dipasang JavaScript */
+.pesan-galat--tampil {
+    display: block;
+}
+
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+    border: 2px solid var(--color-danger);
+}
+
+.status-form {
+    grid-column: 1 / -1;
+}
+
+
+/* ==========================================================
+   PERTEMUAN 11 — tombol atur ulang pilihan tersimpan
+   ========================================================== */
+.button-reset {
+    width: fit-content;
+    align-self: flex-start;
+    justify-self: start;
+    margin-top: var(--space-2);
+    background: var(--color-surface);
+    color: var(--color-fg);
+    border-color: var(--color-border);
+}
