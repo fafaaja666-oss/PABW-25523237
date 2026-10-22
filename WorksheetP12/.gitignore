@@ -1,0 +1,23 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependensi dan hasil build — dibuat ulang (npm install / npm run build)
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Rahasia dan berkas sistem
+.env
+.DS_Store
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.sw?
+
+# JANGAN diabaikan: package.json dan package-lock.json

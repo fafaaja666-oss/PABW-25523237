@@ -1,0 +1,180 @@
+/* ==========================================================
+   RESPONSIF.CSS  (Pertemuan 6)
+   Mobile-first: gaya dasar untuk layar sempit tanpa syarat,
+   lalu dua titik henti memakai min-width dan satuan rem.
+     - dasar   : 360 px, satu kolom
+     - 48rem   : tablet, galeri dua kolom
+     - 60rem   : desktop, sidebar bersanding, galeri tiga kolom
+   Berkas ini dimuat paling akhir di profil.html, sehingga
+   aturannya menggantikan susunan desktop lama di layout.css
+   dan komponen.css pada lebar sempit.
+   ========================================================== */
+
+
+/* ---------- DASAR: berlaku di semua lebar ---------- */
+
+/* kerangka halaman: tinggi 100dvh supaya kepala dan kaki halaman
+   tetap menempel saat bilah alamat ponsel bergerak */
+.page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;   /* cadangan untuk peramban lama */
+    min-height: 100dvh;
+}
+
+/* navbar: judul + tombol tema di baris pertama, menu turun ke baris kedua */
+.tombol-tema {
+    order: 1;
+}
+
+.navigasi {
+    order: 2;
+    flex-basis: 100%;
+}
+
+/* isi halaman: satu kolom, urutan sisi > utama > bawah */
+.isi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "sisi"
+        "utama"
+        "bawah";
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+}
+
+.sisi {
+    position: static;
+}
+
+.sisi__menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+/* hero: satu kolom, gambar naik ke atas, teks di tengah */
+.hero-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4);
+}
+
+.hero-content {
+    align-items: center;
+    text-align: center;
+}
+
+.hero-visual {
+    order: -1;
+    min-height: 11rem;
+}
+
+.hero-visual img {
+    width: min(100%, 12rem);
+}
+
+.hero-stats {
+    grid-column: auto;        /* satu kolom saja, span 2 akan membuat jalur tambahan */
+    justify-content: center;
+}
+
+/* galeri: satu kolom */
+.galeri {
+    grid-template-columns: 1fr;
+}
+
+/* form: lebar minimum tidak boleh melebihi wadah, termasuk saat huruf diperbesar */
+.form-sepeda {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+/* gambar dan tabel ikut menyesuaikan */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.tabel-wrapper {
+    overflow-x: auto;
+}
+
+.tabel-wrapper table {
+    min-width: 32rem;         /* tabel lebar bergulir di dalam wadahnya, bukan menggeser halaman */
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+
+/* ---------- TABLET: mulai 48rem, galeri dua kolom ---------- */
+@media (min-width: 48rem) {
+    .galeri {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ---------- DESKTOP: mulai 60rem, susunan penuh ---------- */
+@media (min-width: 60rem) {
+    /* navbar kembali satu baris */
+    .tombol-tema {
+        order: 0;
+    }
+
+    .navigasi {
+        order: 0;
+        flex-basis: auto;
+    }
+
+    /* sidebar bersanding dengan konten */
+    .isi {
+        grid-template-columns: 16rem minmax(0, 1fr);
+        grid-template-areas:
+            "sisi utama"
+            "sisi bawah";
+        gap: var(--space-6);
+        padding-block: var(--space-6);
+    }
+
+    .sisi {
+        position: sticky;
+    }
+
+    .sisi__menu {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    /* hero: dua kolom, statistik menempati kedua kolom */
+    .hero-dashboard {
+        grid-template-columns: 1.1fr 0.9fr;
+        padding: var(--space-6);
+    }
+
+    .hero-content {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .hero-visual {
+        order: 0;
+        min-height: 15rem;
+    }
+
+    .hero-visual img {
+        width: min(100%, 20rem);
+    }
+
+    .hero-stats {
+        grid-column: span 2;
+        justify-content: flex-start;
+    }
+
+    /* galeri tiga kolom */
+    .galeri {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
